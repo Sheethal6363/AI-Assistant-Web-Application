@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In — NexusAI{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-header">
+            <a href="/" class="auth-brand">
+                <div class="brand-icon"><i class="fa-solid fa-robot"></i></div>
+                <span class="brand-name">Nexus<span class="brand-highlight">AI</span></span>
+            </a>
+            <h2>Welcome Back</h2>
+            <p>Sign in to access your persistent AI chat history</p>
+        </div>
+
+        <!-- Alert Message Placeholder -->
+        <div class="auth-alert hidden" id="auth-alert"></div>
+
+        <form id="login-form" class="auth-form">
+            <div class="form-group">
+                <label for="login-email">Email or Username</label>
+                <div class="input-icon-wrapper">
+                    <i class="fa-solid fa-user input-icon"></i>
+                    <input type="text" id="login-email" class="form-control" placeholder="enter email or username" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="form-label-row">
+                    <label for="login-password">Password</label>
+                </div>
+                <div class="input-icon-wrapper">
+                    <i class="fa-solid fa-lock input-icon"></i>
+                    <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
+                    <button type="button" class="toggle-password" data-target="login-password" aria-label="Toggle password visibility">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg" id="login-submit-btn">
+                <span>Sign In</span>
+                <i class="fa-solid fa-right-to-bracket"></i>
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Don't have an account? <a href="/signup">Create One</a></p>
+            <p class="guest-link-row"><a href="/chat">Continue as Guest <i class="fa-solid fa-arrow-right"></i></a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}

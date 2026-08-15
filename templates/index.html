@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+
+{% block title %}AI Chatbot — Intelligent Assistant & Conversational AI{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+{% endblock %}
+
+{% block content %}
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="/" class="nav-brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-robot"></i>
+            </div>
+            <span class="brand-name">Nexus<span class="brand-highlight">AI</span></span>
+        </a>
+
+        <div class="nav-menu" id="nav-menu">
+            <a href="#home" class="nav-link active">Home</a>
+            <a href="#features" class="nav-link">Features</a>
+            <a href="#how-it-works" class="nav-link">How It Works</a>
+            <a href="#about" class="nav-link">About</a>
+        </div>
+
+        <div class="nav-actions">
+            <button class="theme-toggle-btn" id="theme-toggle" title="Toggle Theme" aria-label="Toggle theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <div id="auth-nav-container" class="auth-nav-inline">
+                <a href="/login" class="btn btn-outline" id="nav-login-btn">Login</a>
+                <a href="/chat" class="btn btn-primary" id="nav-start-btn">
+                    <span>Start Chatting</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Open menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-section" id="home">
+    <div class="hero-bg-glow"></div>
+    <div class="hero-container">
+        <div class="hero-content">
+            <div class="badge-pill">
+                <i class="fa-solid fa-sparkles"></i>
+                <span>Next-Gen Conversational Intelligence</span>
+            </div>
+            <h1 class="hero-title">
+                Your Intelligent <br>
+                <span class="gradient-text">AI Assistant</span>
+            </h1>
+            <p class="hero-subtitle">
+                Ask questions, explore complex ideas, write clean code, and solve problems through a simple, lightning-fast conversational experience.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="/chat" class="btn btn-primary btn-lg">
+                    <span>Start Chatting Now</span>
+                    <i class="fa-solid fa-paper-plane"></i>
+                </a>
+                <a href="#features" class="btn btn-secondary btn-lg">
+                    <span>Explore Features</span>
+                    <i class="fa-solid fa-compass"></i>
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-num">99.9%</span>
+                    <span class="stat-label">Uptime & Reliability</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-num">&lt; 1s</span>
+                    <span class="stat-label">Response Time</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-num">Context</span>
+                    <span class="stat-label">Full History Memory</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Visual AI Illustration Section -->
+        <div class="hero-visual">
+            <div class="ai-orb-wrapper">
+                <div class="ai-orb-glow"></div>
+                <div class="ai-orb-core">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+                <div class="orbit-ring ring-1">
+                    <div class="orbit-node node-1" title="Natural Language"><i class="fa-solid fa-comments"></i></div>
+                </div>
+                <div class="orbit-ring ring-2">
+                    <div class="orbit-node node-2" title="Code Generation"><i class="fa-solid fa-code"></i></div>
+                    <div class="orbit-node node-3" title="Voice Input"><i class="fa-solid fa-microphone"></i></div>
+                </div>
+            </div>
+            <div class="chat-preview-card">
+                <div class="preview-header">
+                    <div class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+                    <span class="preview-title">NexusAI Assistant</span>
+                </div>
+                <div class="preview-body">
+                    <div class="preview-msg user">
+                        <span class="avatar">👤</span>
+                        <div class="bubble">Can you explain Flask in simple terms?</div>
+                    </div>
+                    <div class="preview-msg ai">
+                        <span class="avatar">🤖</span>
+                        <div class="bubble">
+                            <strong>Flask</strong> is a lightweight Python web framework designed to build web applications quickly with zero boilerplate code! 🚀
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section" id="features">
+    <div class="section-container">
+        <div class="section-header">
+            <span class="section-tag">Powerful Capabilities</span>
+            <h2 class="section-title">Designed for Exceptional Conversations</h2>
+            <p class="section-description">Everything you need for an intuitive, fast, and secure AI chat experience.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-brain"></i></div>
+                <h3>Intelligent Conversations</h3>
+                <p>Powered by advanced state-of-the-art language models with rich context understanding and structured formatting.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+                <h3>Fast AI Responses</h3>
+                <p>Optimized backend pipeline with instant feedback, non-blocking requests, and smooth typing animations.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-box-archive"></i></div>
+                <h3>Conversation History</h3>
+                <p>Persistent database storage lets you search, rename, export, and continue past chats seamlessly.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>Secure Architecture</h3>
+                <p>Password hashing, CORS protection, sanitized inputs, and protected environment variables keep your data safe.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                <h3>Responsive Design</h3>
+                <p>Beautiful, adaptive UI crafted for desktop monitors, laptops, tablets, and touch-friendly mobile devices.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-microphone"></i></div>
+                <h3>Voice & Markdown Support</h3>
+                <p>Dictate messages using Web Speech API voice input, with auto-highlighted code syntax and copy tools.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-it-works-section" id="how-it-works">
+    <div class="section-container">
+        <div class="section-header">
+            <span class="section-tag">Simple Process</span>
+            <h2 class="section-title">How NexusAI Works</h2>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">01</div>
+                <h3>Ask a Question</h3>
+                <p>Type your message or click the microphone button to dictate your prompt in natural language.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">02</div>
+                <h3>AI Processes Request</h3>
+                <p>The backend routes your prompt through provider context logic with smooth loading indicators.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">03</div>
+                <h3>Receive Response</h3>
+                <p>Get instant formatted answers, syntax-highlighted code, copy options, and export tools.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer" id="about">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <a href="/" class="nav-brand">
+                <div class="brand-icon"><i class="fa-solid fa-robot"></i></div>
+                <span class="brand-name">Nexus<span class="brand-highlight">AI</span></span>
+            </a>
+            <p>An intelligent, full-stack AI chatbot application crafted with Python Flask and modern Web Standards.</p>
+        </div>
+
+        <div class="footer-links">
+            <div class="footer-column">
+                <h4>Navigation</h4>
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="/chat">Chat Interface</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Account</h4>
+                <a href="/login">Login</a>
+                <a href="/signup">Create Account</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 NexusAI Chatbot Application. Built for College Demonstration & Portfolio.</p>
+    </div>
+</footer>
+{% endblock %}
