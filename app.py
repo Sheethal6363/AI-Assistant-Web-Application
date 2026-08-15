@@ -52,6 +52,11 @@ def create_app(config_class=Config):
         print("  WARNING: No AI API key configured. Set GEMINI_API_KEY or OPENAI_API_KEY in .env.")
     print("=" * 60)
 
+    # Health check path for Render / Cloud monitoring
+    @app.route("/healthz")
+    def health_check():
+        return "OK", 200
+
     # Route: Landing Page
     @app.route("/")
     def index():
