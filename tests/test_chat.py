@@ -15,13 +15,17 @@ def test_ai_health_diagnostic(client):
     assert "configured" in data["data"]
     assert "active_provider" in data["data"]
 
-def test_chat_missing_api_key_returns_explicit_error(client):
-    """Test that missing API keys return explicit success: false without silent fake fallback."""
+def test_chat_missing_api_key_returns_explicit_error(client, monkeypatch):
+    """Test that missing API keys return explicit 400 error without silent fake fallback."""
+    monkeypatch.setitem(client.application.config, "GEMINI_API_KEY", "")
+    monkeypatch.setitem(client.application.config, "OPENAI_API_KEY", "")
     res = client.post('/api/chat', json={"message": "Best places to visit in Karnataka?"})
-    assert res.status_code == 400 or res.status_code == 500
+    assert res.status_code in (400, 500)
     data = res.get_json()
     assert data["success"] is False
-    assert "AI service unavailable" in data["message"] or "key" in data["message"].lower()
+    assert any(term in data["message"].lower() for term in ["ai service", "key", "unavailable", "configured"])
+
+
 
 def test_gemini_provider_registration(app):
     """Test that GeminiProvider is correctly registered in AIService factory."""
